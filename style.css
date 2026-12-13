@@ -458,7 +458,7 @@ h6 {
 
 .footer {
   width: 100%;             /* 画面幅いっぱいに広げる */
-  margin-top: 100px;               /* 外側余白なし */
+  margin: 0;               /* 外側余白なし */
   padding: 28px 16px 28px; /* 上・左右・下の内側余白 */
   background-color: #000;  /* 背景色（仮の黒。後から変更可能） */
   color: #fff;             /* 文字色 */
