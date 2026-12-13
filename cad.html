@@ -1,52 +1,85 @@
 <!DOCTYPE html>
+
 <head>
   <meta charset="UTF-8">
   <title>CAD班 --パソコン技術部</title>
   <link rel="stylesheet" href="./hey!.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--Google Fontsの呼び出しというかなんというか-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap"
+    rel="stylesheet">
 </head>
+
 <body>
   <div class="wrapper">
     <header class="header">
-    <center><h1>CAD班</h1></center>
-  </header>
+      <center>
+        <h1>CAD班</h1>
+      </center>
+    </header>
     <button id="menu_button" class="menu_button">☰</button>
     <nav id="side_menu" class="side_menu">
-    <ul>
-      <li><a href="index.html">トップページ</a></li>
-      <li><a href="game.html">ゲーム班</a></li>
-      <li><a href="illust.html">イラスト班</a></li>
-      <li><a href="cad.html">CAD班</a></li>
-      <li><a href="media.html">メディア班</a></li>
-    </ul>
-  </nav>
-  <h2>CAD班とは</h2>
-  <img src="images/Inventor_Logo.png" width="" class="logo">
-  <p>CAD班では、Autodesk Inventorというソフトを使用して、3Dモデルの作成をしています。本日は3Dプリンターで印刷した作品も展示しているので、ぜひ見ていってください。
-    <br>
-    <br>
-    <br>
+      <ul>
+        <li><a href="index.html">トップページ</a></li>
+        <li><a href="game.html">ゲーム班</a></li>
+        <li><a href="illust.html">イラスト班</a></li>
+        <li><a href="cad.html">CAD班</a></li>
+        <li><a href="media.html">メディア班</a></li>
+      </ul>
+    </nav>
+    <h2>CAD班とは</h2>
+    <img src="images/Inventor_Logo.png" width="" class="logo">
+    <p>CAD班では、Autodesk Inventorというソフトを使用して、3Dモデルの作成をしています。本日は3Dプリンターで印刷した作品も展示しているので、ぜひ見ていってください。
+      <br>
+      <br>
+      <br>
     <h6>作品例</h6>
     <p>※画像をクリックすると拡大できます。</p>
     <div class="sakuhin">
-      
+
       <br>
       <img src="images/cad1.jpg" class="sakuhin">
       <img src="images/cad2.jpg" class="sakuhin">
       <img src="images/cad3.png" class="sakuhin">
       <img src="images/cad8.png" class="sakuhin">
     </div>
-  </p>
-    
+    </p>
+
     <div id="kakudai" class="kakudai">
       <span class="close">&times;</span>
       <img class="kakudai-content" id="kakudai-img">
-    </div>  
-  <footer class="footer"><center>&copy; パソコン技術部 All rights reserved.</center></footer>
-<script src="script.js"></script>
-  </div>
-  </body>
+    </div>
+  </div><!-- /.wrapper ここで本文エリアを終了 -->
+
+
+  <!-- フッター -->
+  <footer class="footer">
+
+    <div class="footer-inner">
+
+      <div class="footer-text">
+        &copy; 飯田OIDE長姫高等学校 パソコン技術部 All rights reserved.
+      </div>
+
+      <div class="media">
+
+        <span class="media-text">MEDIA:</span>
+
+        <a href="https://github.com/oidepctec" target="_blank" rel="noopener noreferrer">
+          <img src="./images/GitHub_Invertocat_White.png" class="github-icon" alt="GitHub">
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
