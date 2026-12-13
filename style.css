@@ -18,7 +18,6 @@
 html {
   font-family: sans-serif; /* ほかでフォントを指定していない場合の標準フォント */
   height: 100%;             /* html要素の高さを画面全体に合わせる */
-  animation: fadein 1s forwards; /* ページ読み込み時に1秒かけて表示する */
 }
 
 /* すべての要素に border-box を適用する */
@@ -571,11 +570,23 @@ h6 {
    18. ページ表示時のフェードインアニメーション
 --------------------------------------------------------- */
 
-@keyframes fadein {
+/* 本文とフッターにアニメーションを適用 */
+.wrapper,
+.footer {
+  animation: contentFadein 0.6s ease-out both;
+}
+
+/* アニメーションの定義 */
+@keyframes contentFadein {
+
+  /* 開始時：透明 */
   from {
-    opacity: 0; /* 開始時は透明 */
+    opacity: 0;
   }
+
+  /* 終了時：完全に表示 */
   to {
-    opacity: 1; /* 終了時は不透明 */
+    opacity: 1;
   }
+
 }
