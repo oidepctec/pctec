@@ -1,378 +1,581 @@
 @charset "UTF-8";
 
-/* 基本設定 */
+/* =========================================================
+   style.css
+   トップページ（index.html）専用のスタイルシート
+
+   このファイルは、ページ全体の基本デザイン、トップページの
+   ヘッダー・本文・画像拡大表示・フッターなどを設定する。
+   班別ページと404ページでは hey!.css を使用する。
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. ページ全体の基本設定
+--------------------------------------------------------- */
+
+/* html要素：ページ全体の基準となる要素 */
 html {
-	font-family: sans-serif;
-	height: 100%;
-	animation: fadein 1s forwards;
+  font-family: sans-serif; /* ほかでフォントを指定していない場合の標準フォント */
+  height: 100%;             /* html要素の高さを画面全体に合わせる */
+  animation: fadein 1s forwards; /* ページ読み込み時に1秒かけて表示する */
 }
 
+/* すべての要素に border-box を適用する */
 html * {
-	box-sizing: border-box;
+  box-sizing: border-box; /* width・heightにpaddingとborderを含めて計算する */
 }
 
-/* ※注：このCSSは、トップページ(index.html)用です。班別のページ用は、"hey!.css"です。間違えないように気を付けてください。 */
 
+/* ---------------------------------------------------------
+   2. フォントの指定
 
-/*Google Fontsのフォント指定（Zen Kaku Gothic New, BIZ UDPGothic, Zen Old Mincho）*/
+   Google Fontsで読み込んだフォントを、HTMLのclass属性で
+   個別に指定できるようにするためのクラス。
+   例：<p class="zen-kaku-gothic-new-bold">文字</p>
+--------------------------------------------------------- */
+
+/* Zen Kaku Gothic New：細字 */
 .zen-kaku-gothic-new-light {
-  font-family: "Zen Kaku Gothic New", sans-serif;
-  font-weight: 300;
-  font-style: normal;
+  font-family: "Zen Kaku Gothic New", sans-serif; /* 使用するフォント */
+  font-weight: 300; /* 文字の太さ：Light */
+  font-style: normal; /* 斜体にしない */
 }
 
+/* Zen Kaku Gothic New：標準 */
 .zen-kaku-gothic-new-regular {
   font-family: "Zen Kaku Gothic New", sans-serif;
-  font-weight: 400;
+  font-weight: 400; /* 文字の太さ：Regular */
   font-style: normal;
 }
 
+/* Zen Kaku Gothic New：中太 */
 .zen-kaku-gothic-new-medium {
   font-family: "Zen Kaku Gothic New", sans-serif;
-  font-weight: 500;
+  font-weight: 500; /* 文字の太さ：Medium */
   font-style: normal;
 }
 
+/* Zen Kaku Gothic New：太字 */
 .zen-kaku-gothic-new-bold {
   font-family: "Zen Kaku Gothic New", sans-serif;
-  font-weight: 700;
+  font-weight: 700; /* 文字の太さ：Bold */
   font-style: normal;
 }
 
+/* Zen Kaku Gothic New：極太 */
 .zen-kaku-gothic-new-black {
   font-family: "Zen Kaku Gothic New", sans-serif;
-  font-weight: 900;
+  font-weight: 900; /* 文字の太さ：Black */
   font-style: normal;
 }
 
+/* BIZ UDPGothic：標準 */
 .biz-udpgothic-regular {
   font-family: "BIZ UDPGothic", sans-serif;
   font-weight: 400;
   font-style: normal;
 }
 
+/* BIZ UDPGothic：太字 */
 .biz-udpgothic-bold {
   font-family: "BIZ UDPGothic", sans-serif;
   font-weight: 700;
   font-style: normal;
 }
 
+/* Zen Old Mincho：標準 */
 .zen-old-mincho-regular {
   font-family: "Zen Old Mincho", serif;
   font-weight: 400;
   font-style: normal;
 }
 
+/* Zen Old Mincho：中太 */
 .zen-old-mincho-medium {
   font-family: "Zen Old Mincho", serif;
   font-weight: 500;
   font-style: normal;
 }
 
+/* Zen Old Mincho：セミボールド */
 .zen-old-mincho-semibold {
   font-family: "Zen Old Mincho", serif;
   font-weight: 600;
   font-style: normal;
 }
 
+/* Zen Old Mincho：太字 */
 .zen-old-mincho-bold {
   font-family: "Zen Old Mincho", serif;
   font-weight: 700;
   font-style: normal;
 }
 
+/* Zen Old Mincho：極太 */
 .zen-old-mincho-black {
   font-family: "Zen Old Mincho", serif;
   font-weight: 900;
   font-style: normal;
 }
 
-/* もじワク研究のフォントも読み込む */
+/* Makinas-4-Square：サイト内の見出し・メニューなどで使うローカルフォント */
 @font-face {
-  font-family: 'Makinas-4-Square';
-  /* 任意のフォント名 */
-  src: url('./Makinas-4-Square.otf');
+  font-family: "Makinas-4-Square"; /* CSS内で使用するフォント名 */
+  src: url("./Makinas-4-Square.otf") format("opentype"); /* フォントファイルの場所 */
   font-weight: normal;
   font-style: normal;
 }
-/* ここまでがフォントの呼び出しコード */
 
 
-/*ここからが本番*/
+/* ---------------------------------------------------------
+   3. body：ページ全体の背景・文字色
+--------------------------------------------------------- */
 
 body {
-	font-family: "Zen Kaku Gothic New", "Yu Gothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif; 
-	margin:  0 0 0 0;
-	color: #fff;
-	background: linear-gradient(33deg, #02245b, #109fc3);
-	min-height: 100vh;
-	background-attachment: fixed;
+  font-family: "Zen Kaku Gothic New", "Yu Gothic", "Noto Sans JP",
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+  /* 左から順番にフォントを探し、利用できるものを使用する */
+
+  margin: 0; /* ブラウザー標準のbody外側余白をなくす */
+  color: #fff; /* ページ全体の文字色を白にする */
+  background: linear-gradient(33deg, #02245b, #109fc3);
+  /* 左下から右上に向かう青系のグラデーション */
+  min-height: 100vh; /* 内容が少なくても最低画面全体の高さを確保する */
+  background-attachment: fixed; /* スクロールしても背景を画面に固定する */
 }
 
 
-/* ページ内の文字をマウスで選択したときの色を変える */
+/* ---------------------------------------------------------
+   4. 文字選択時の色
+--------------------------------------------------------- */
+
 ::selection {
-  background-color: #e6ff00;
-  color: #02245b; 
+  background-color: #e6ff00; /* 選択範囲の背景色 */
+  color: #02245b;            /* 選択範囲内の文字色 */
 }
 
-/* ページ左上の「☰」の設定 */
+
+/* ---------------------------------------------------------
+   5. 左上のメニューボタン
+--------------------------------------------------------- */
+
 .menu_button {
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 1001;
-  background-color: #02245bc4;
-  color: #fff;
-  font-family: sans-serif;
-  font-size: 32px;
-  border: none;
-  padding: 8px 12px;
-  cursor: pointer;
-  border-radius: 4px;
-  border-right: #fff solid 1px;
-  transition: background-color 0.2s ease;
-}
-.menu_button:hover{
-	background-color: #999;
-  	transition: background-color 0.2s ease;
+  position: fixed; /* スクロールしても画面左上に固定する */
+  top: 16px;       /* 画面上端から16px */
+  left: 16px;      /* 画面左端から16px */
+  z-index: 1001;   /* サイドメニューなどと重なった場合に前面へ表示 */
+
+  background-color: #02245bc4; /* 半透明の濃い青 */
+  color: #fff;                 /* ボタン内の文字色 */
+  font-family: sans-serif;     /* メニュー記号には標準フォントを使用 */
+  font-size: 32px;              /* ☰ の大きさ */
+  border: none;                 /* 標準のボタン枠線を消す */
+  padding: 8px 12px;            /* ボタン内部の上下・左右の余白 */
+  cursor: pointer;              /* マウスカーソルを手の形にする */
+  border-radius: 4px;            /* 角を少し丸くする */
+  border-right: #fff solid 1px;  /* 右側に白い境界線を付ける */
+  transition: background-color 0.2s ease; /* 背景色の変化を滑らかにする */
 }
 
-/* ☰をクリックして展開するメニューの表示項目的な（？） */
-.side_menu{
-  position: fixed;
-  top: 0;
-  left: -250px; /* 非表示 */
-  width: 250px;
-  height: 100%;
-  background-color: #02245bc4;
-  color: white;
-  transition: left 0.3s ease;
-  z-index: 1000;
-  padding: 60px 16px 16px;
-  border-right: #fff solid 1px;
-  font-family: 'Makinas-4-Square';
+/* メニューボタンにマウスを乗せたとき */
+.menu_button:hover {
+  background-color: #999; /* 背景色を灰色に変更 */
 }
 
-/* この辺はいじる必要ないんじゃない？ */
+
+/* ---------------------------------------------------------
+   6. 左側から開くサイドメニュー
+--------------------------------------------------------- */
+
+.side_menu {
+  position: fixed; /* 画面に固定して表示する */
+  top: 0;           /* 画面上端に合わせる */
+  left: -250px;     /* 初期状態では幅250px分だけ左に隠す */
+  width: 250px;     /* メニューの横幅 */
+  height: 100%;     /* 画面の高さ全体に広げる */
+
+  background-color: #02245bc4; /* 半透明の濃い青 */
+  color: white;               /* メニュー内の文字色 */
+  transition: left 0.3s ease; /* leftの変化を0.3秒かけて動かす */
+  z-index: 1000;               /* メニューボタンより少し後ろに表示 */
+  padding: 60px 16px 16px;     /* 上・左右・下の内側余白 */
+  border-right: #fff solid 1px; /* メニュー右端の境界線 */
+  font-family: "Makinas-4-Square", sans-serif; /* メニュー文字のフォント */
+}
+
+/* サイドメニュー内のリスト全体 */
 .side_menu ul {
-  list-style: none;
-  padding-left: 20px;
-  margin: 0;
+  list-style: none; /* リスト先頭の黒丸を消す */
+  padding-left: 20px; /* 左側に余白を付ける */
+  margin: 0;           /* 標準の外側余白をなくす */
 }
 
+/* サイドメニュー内の各項目 */
 .side_menu li {
-  margin: 50px 0;
+  margin: 50px 0; /* 項目ごとに上下50pxの間隔を付ける */
 }
 
+/* サイドメニュー内のリンク */
 .side_menu a {
-  color: white;
-  text-decoration: none;
-  font-weight: 500;		/* フォントの太さ指定　ここでは500なのでMedium */
-  font-size: 20px;
-  transition: background-color 0.3s ease, color 0.3s ease; /* ホバーした時のアニメーション！アニメーションって...ンフーンフフフフフ */
+  color: white;          /* リンク文字を白にする */
+  text-decoration: none; /* リンクの下線を消す */
+  font-weight: 500;      /* 文字を中太にする */
+  font-size: 20px;       /* 文字サイズ */
+  transition: background-color 0.3s ease, color 0.3s ease;
+  /* ホバー時の背景色・文字色の変化を滑らかにする */
 }
 
+/* サイドメニュー内のリンクにマウスを乗せたとき */
 .side_menu a:hover {
-  color: #000;
-  background-color: #fff;
-  font-weight: 900;		/* フォントの太さ指定　ここでは900なのでBlack*/
-  font-size: 22px;
+  color: #000;           /* 文字色を黒にする */
+  background-color: #fff; /* 背景を白にする */
+  font-weight: 900;      /* 文字を極太にする */
+  font-size: 22px;       /* 文字を少し大きくする */
 }
 
+/* JavaScriptがside_menuにopenクラスを付けたときにメニューを表示 */
 .side_menu.open {
-  left: 0;
+  left: 0; /* 左端を画面左端に合わせ、メニューを表示する */
 }
 
-.scrollimg{
-	width: 100px;
+
+/* ---------------------------------------------------------
+   7. ヘッダー内のスクロール案内画像
+--------------------------------------------------------- */
+
+.scrollimg {
+  width: 100px; /* スクロール案内画像の横幅 */
 }
 
 .scroll-area {
-  position: absolute;
-  bottom: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  position: absolute; /* headerを基準に絶対位置で配置する */
+  bottom: 30px;        /* headerの下端から30px上 */
+  display: flex;      /* 子要素をFlexboxで配置する */
+  flex-direction: column; /* 子要素を縦方向に並べる */
+  align-items: center;     /* 子要素を横方向の中央に揃える */
 }
 
-/* ハイパーリンク */
+
+/* ---------------------------------------------------------
+   8. 通常のハイパーリンク
+--------------------------------------------------------- */
+
 a {
-	color: #00ffff;
+  color: #00ffff; /* 通常時のリンク文字色：水色 */
 }
-/* マウスでホバーしてるとき */
+
+/* リンクにマウスを乗せたとき */
 a:hover {
-	color: #00ff66;
+  color: #00ff66; /* 緑色に変更 */
 }
-/* リンク踏んだ後 */
+
+/* 一度訪問したリンク */
 a:visited {
-	color: #00ff00;
+  color: #00ff00; /* 訪問済みリンクを緑色にする */
 }
 
-p,h1,h2,h3,h4,h5,h6 {
-	margin-top: 10px;
+
+/* ---------------------------------------------------------
+   9. 見出し・本文などの共通設定
+--------------------------------------------------------- */
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 10px; /* 各要素の上側に共通の余白を付ける */
 }
-  
+
+/* 本文の段落 */
 p {
-  line-height: 1.6;
-  font-size: 20px;
-  font-style: normal;
+  line-height: 1.6; /* 文字サイズに対する行の高さ */
+  font-size: 20px;  /* PC表示時の本文文字サイズ */
+  font-style: normal; /* 斜体にしない */
 }
 
+/* リスト項目 */
 li {
-  		/* 活動班についてのリストのやつ */
-  font-size: 20px;
+  font-size: 20px; /* PC表示時のリスト文字サイズ */
 }
 
-h1{
-  font-size: 30px;
-  color: #fff;
-  font-weight: bold;
-  margin-left: 0;
-  padding-left: 10px;
-  user-select: none;
+/* h1：大見出し */
+h1 {
+  font-size: 30px;       /* 文字サイズ */
+  color: #fff;           /* 文字色 */
+  font-weight: bold;     /* 太字 */
+  margin-left: 0;        /* 左側の外側余白をなくす */
+  padding-left: 10px;    /* 左側の内側余白 */
+  user-select: none;     /* 見出し文字を選択できないようにする */
 }
 
-/* ヘッダー「パソコン技術部」の部分（電気電子工学科のWebサイトをパクったとこ） */
+
+/* ---------------------------------------------------------
+   10. トップページのヘッダー
+--------------------------------------------------------- */
+
 .header {
-  width: 100vw;
-  height: 100svh; /* ← 100vhより安全（AI曰く） */  
-  color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: center; /* 縦中央 */
-  align-items: center;     /* 横中央 */
-  padding: 0;
-  text-align: center;
-  position: relative;
+  width: 100vw;          /* ビューポート（画面表示領域）と同じ横幅 */
+  height: 100svh;         /* スマートフォンの表示領域変化にも対応した画面高 */
+  color: white;          /* ヘッダー内の文字色 */
+  display: flex;         /* Flexboxを有効にする */
+  flex-direction: column; /* 子要素を縦方向に並べる */
+  justify-content: center; /* 縦方向の中央に揃える */
+  align-items: center;     /* 横方向の中央に揃える */
+  padding: 0;              /* 内側余白なし */
+  text-align: center;      /* テキストを中央揃え */
+  position: relative;      /* 内部のabsolute要素の基準位置にする */
 }
 
-/* 「活動班について」と、「エス・バードとのコラボについて」のところ */
-h2{
-    
-    font-size: 28px;
-    font-weight: 100;
-    border-left: #fff solid 1px;
-	border-bottom: #fff solid 1px;
-    padding-left: 5px;
-	padding-top: 40px;
+/* トップページのロゴ画像 */
+.pcteclogomkns {
+  width: min(480px, 80vw); /* 480pxと画面幅の80%のうち、小さい方 */
+  height: auto;            /* 元画像の縦横比を維持 */
+  margin: 0;               /* 外側余白なし */
 }
 
-/* ヘッダー内の画像「パソコン技術部」の部分（フォントはマキナス4Square） */
-.pcteclogomkns{
-  width: min(480px, 80vw); 
-  height: auto;
-  margin: 0;
+
+/* ---------------------------------------------------------
+   11. セクション見出し
+--------------------------------------------------------- */
+
+h2 {
+  font-size: 28px;         /* 見出し文字サイズ */
+  font-weight: 100;        /* 細い文字 */
+  border-left: #fff solid 1px;   /* 左側の白い縦線 */
+  border-bottom: #fff solid 1px; /* 下側の白い横線 */
+  padding-left: 5px;       /* 左の線と文字の間隔 */
+  padding-top: 40px;       /* 見出し上側の内側余白 */
 }
 
-footer{
-  font-size: 18px;
+
+/* ---------------------------------------------------------
+   12. エス・バードのロゴ画像
+--------------------------------------------------------- */
+
+.sologo {
+  float: right;          /* 画像を右側に配置し、文章を左側に回り込ませる */
+  max-width: 20%;        /* 親要素の横幅の最大20% */
+  height: auto;          /* 縦横比を維持 */
+  padding: 0 1em 1em 0;  /* 上・右・下・左の内側余白 */
+  display: flex;         /* 元の指定を維持。画像要素では通常blockで十分 */
 }
 
-.sologo{
-  float: right;
-  max-width: 20%;
-	height: auto;
-	padding: 0 1em 1em 0;		/* 文字と画像との余白 */
-  display: flex;
+
+/* ---------------------------------------------------------
+   13. 画像の拡大表示（モーダル）
+
+   JavaScriptが .kakudai に open クラスを付けると表示される。
+--------------------------------------------------------- */
+
+/* 画面全体を覆う背景 */
+.kakudai {
+  display: none;        /* 初期状態では非表示 */
+  position: fixed;      /* 画面に固定 */
+  z-index: 2000;        /* メニューなどより前面に表示 */
+  left: 0;              /* 左端 */
+  top: 0;               /* 上端 */
+  width: 100%;          /* 画面全体の横幅 */
+  height: 100%;         /* 画面全体の高さ */
+  background-color: rgba(0, 0, 0, 0.8); /* 半透明の黒い背景 */
+  justify-content: center; /* 拡大画像を横方向中央に配置 */
+  align-items: center;     /* 拡大画像を縦方向中央に配置 */
 }
 
-.kakudai{
-  display: none;
-  position: fixed;
-  z-index: 2000; /* サイドメニューより上に表示 */
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.8);
-  justify-content: center;
-  align-items: center;
+/* モーダル内に表示する拡大画像 */
+.kakudai-content {
+  display: block;       /* 画像をブロック要素として扱う */
+  margin: auto;         /* 余白を自動調整 */
+  max-width: 90%;       /* 画面幅の90%を超えない */
+  max-height: 80vh;     /* 画面高の80%を超えない */
+  border-radius: 10px;  /* 角を丸くする */
+  box-shadow: 0 0 10px #fff; /* 白いぼかし影 */
 }
 
-.kakudai-content{
-  display: block;
-  margin: auto;
-  max-width: 90%;
-  max-height: 80vh;
-  border-radius: 10px;
-  box-shadow: 0 0 10px #fff;
+/* JavaScriptがopenクラスを付けたときにモーダルを表示 */
+.kakudai.open {
+  display: flex; /* Flexboxで中央配置を有効にする */
 }
 
-.kakudai.open{
-  display: flex;
-}
-
+/* モーダルを閉じる×印 */
 .close {
-  position: absolute;
-  top: 30px;
-  right: 50px;
-  color: #fff;
-  font-size: 40px;
-  font-weight: bold;
-  cursor: pointer;
+  position: absolute; /* モーダル領域を基準に配置 */
+  top: 30px;          /* 上端から30px */
+  right: 50px;        /* 右端から50px */
+  color: #fff;        /* 白色 */
+  font-size: 40px;    /* ×印の大きさ */
+  font-weight: bold;  /* 太字 */
+  cursor: pointer;    /* クリック可能であることを示す */
 }
 
+
+/* ---------------------------------------------------------
+   14. 汎用レイアウト用クラス
+--------------------------------------------------------- */
+
+/* 横幅を制限し、中央に配置するための汎用コンテナ */
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 16px;
+  max-width: 1200px; /* 最大横幅 */
+  margin: 0 auto;    /* 左右の余白を自動にして中央揃え */
+  padding: 16px;     /* 内側余白 */
 }
 
+/* 子要素を横並びにし、必要に応じて折り返す */
 .flex-box {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.wrapper {
-	margin:	0 auto 0 auto;		/* 余白（変えなくてよい） */
-	max-width: 1300px;		/* 最大表示幅（変えなくてよい） */
+  display: flex;    /* Flexboxを有効にする */
+  flex-wrap: wrap;  /* 横幅が足りない場合は次の行へ折り返す */
+  gap: 16px;        /* 子要素間の隙間 */
 }
 
-/* h1～h6の基本フォント。Makinas-4-Square二変更 */
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Makinas-4-Square', sans-serif;
+/* トップページ本文の横幅を制御する領域 */
+.wrapper {
+  margin: 0 auto;  /* 左右中央揃え */
+  max-width: 1300px; /* 横幅の上限 */
 }
+
+
+/* ---------------------------------------------------------
+   15. 見出しフォント
+--------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Makinas-4-Square", sans-serif; /* 見出しに専用フォントを適用 */
+}
+
+
+/* ---------------------------------------------------------
+   16. フッター
+
+   フッターを wrapper の外側に置くことで、画面幅いっぱいに表示する。
+--------------------------------------------------------- */
+
+.footer {
+  width: 100%;             /* 画面幅いっぱいに広げる */
+  margin-top: 100px;               /* 外側余白なし */
+  padding: 28px 16px 28px; /* 上・左右・下の内側余白 */
+  background-color: #000;  /* 背景色（仮の黒。後から変更可能） */
+  color: #fff;             /* 文字色 */
+  text-align: center;      /* 中央揃え */
+  flex-shrink: 0;          /* Sticky Footerでフッターが縮まないようにする */
+}
+
+/* フッター内部のコンテンツ幅を制限する */
+.footer-inner {
+  max-width: 1300px; /* 内部コンテンツの最大横幅 */
+  margin: 0 auto;    /* 中央揃え */
+}
+
+/* コピーライト表記 */
+.footer-text {
+  font-size: 20px; /* 文字サイズ */
+  line-height: 1.5; /* 行の高さ */
+  text-align: center; /* 中央揃え */
+  margin: 0; /* 段落などに由来する外側余白をなくす */
+}
+
+/* MEDIA: とGitHubアイコンを横並びにする領域 */
+.media {
+  display: flex;          /* 子要素を横並びにする */
+  justify-content: center; /* 横方向中央揃え */
+  align-items: center;     /* 縦方向中央揃え */
+  gap: 14px;               /* 文字とアイコンの間隔 */
+  margin-top: 24px;        /* コピーライトとの間隔 */
+}
+
+/* MEDIA: の文字 */
+.media-text {
+  font-size: 20px; /* 文字サイズ */
+  margin: 0;       /* 外側余白をなくす */
+}
+
+/* GitHubアイコン */
+.github-icon {
+  display: block; /* 画像下部に生じる余分な行間を防ぐ */
+  width: 44px;    /* アイコンの横幅 */
+  height: auto;   /* 縦横比を維持 */
+  max-width: none; /* ほかの画像用ルールによる幅制限を解除 */
+}
+
+/* GitHubアイコンにマウスを乗せたとき */
+.github-icon:hover {
+  opacity: 0.5; /* 半透明にする */
+}
+
+
+/* ---------------------------------------------------------
+   17. スマートフォン向けの調整
+
+   画面幅が600px以下の場合に適用する。
+--------------------------------------------------------- */
 
 @media (max-width: 600px) {
-  
+
+  /* セクション見出し */
   h2 {
-	  font-size: 20px;
+    font-size: 20px; /* PC表示より小さくする */
   }
 
-  /* 本文の文字も少し詰める */
+  /* 本文 */
   p {
-    font-size: 16px;            /* 文字サイズ小さめ */
-    line-height: 1.4;           /* 行間を狭める */
-    letter-spacing: 0;          /* 文字間は標準に */
+    font-size: 16px;    /* 本文を小さくする */
+    line-height: 1.4;   /* 行間を少し詰める */
+    letter-spacing: 0; /* 文字間隔を標準にする */
   }
 
+  /* リスト項目 */
   li {
-	font-size: 16px;
+    font-size: 16px; /* リスト文字を小さくする */
   }
-	
-  /* 画像（横並び → 縦並び） */
+
+  /* 汎用Flexboxレイアウトを縦並びに変更 */
   .flex-box {
-    flex-direction: column;     /* 縦並び */
-    gap: 8px;                   /* 余白を小さく */
+    flex-direction: column; /* 子要素を縦方向に並べる */
+    gap: 8px;                /* 要素間の隙間を小さくする */
   }
 
-  /* .sologoもスマホ幅では回り込み解除 */
+  /* エス・バードのロゴ画像 */
   .sologo {
-    max-width: 100%;
-    float: none;
-    display: block;
-    margin: 0 auto;
-    padding: 0 0 1em 0;
+    max-width: 100%; /* 親要素の幅まで拡大可能にする */
+    float: none;     /* 文章の回り込みを解除 */
+    display: block;  /* ブロック要素にする */
+    margin: 0 auto;  /* 中央揃え */
+    padding: 0 0 1em 0; /* 下側だけ余白を付ける */
   }
 
+  /* フッターのコピーライト */
+  .footer-text {
+    font-size: 14px; /* スマートフォンで収まりやすい大きさにする */
+  }
+
+  /* MEDIA: */
+  .media-text {
+    font-size: 18px; /* PC表示より少し小さくする */
+  }
+
+  /* GitHubアイコン */
+  .github-icon {
+    width: 40px; /* スマートフォンでは少し小さくする */
+  }
 }
 
+
+/* ---------------------------------------------------------
+   18. ページ表示時のフェードインアニメーション
+--------------------------------------------------------- */
+
 @keyframes fadein {
-  0% {
-    opacity: 0;
+  from {
+    opacity: 0; /* 開始時は透明 */
   }
-  100% {
-    opacity: 1;
+  to {
+    opacity: 1; /* 終了時は不透明 */
   }
 }
