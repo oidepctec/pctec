@@ -484,6 +484,7 @@ h6 {
 .wrapper {
   margin: 0 auto;       /* 左右中央揃え */
   max-width: 1300px;    /* 最大横幅 */
+  flex: 1 0 auto;       /* 余った高さを埋めて、フッターを下に押し下げる */
 }
 
 
